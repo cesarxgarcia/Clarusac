@@ -1864,6 +1864,14 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cs-foot a:last-child{text-align:right}
 .cs-foot span{font-size:13px;color:var(--soft)}
 </style>
+<style>
+/* accent bar left of the section titles (his call 2026-12-07) */
+:root{--mk:#fc2929}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mk:#fc2929}}
+:root[data-theme="dark"]{--mk:#fc2929}
+.cs-text h2::before{content:"";display:inline-block;width:6px;height:1cap;margin-left:calc(-6px - .72cap);margin-right:.72cap;background:var(--mk);vertical-align:baseline}
+@media (max-width:900px){.cs-text h2::before{display:none}}
+</style>
 </head><body>
 
 <div class="cs">
