@@ -30,8 +30,8 @@ footer.solo{justify-content:center;align-items:center}
 .work .label{margin-bottom:24px}
 /* the case cards, as the vertical cards on cesarxgarcia.com (his call 2026-12-07): the whole card is the tinted panel,
    2 phones stacked inside that open a little on load and fan on hover, the copy inside the card below them.
-   4 in one row, a bit smaller than cxg's 357, 42 between them; the row is wider than the text column and centred. */
-.grid{--cw:300px;--g:42px;--ww:min(calc(var(--cw) * 4 + var(--g) * 3),calc(100vw - 56px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);width:var(--ww);margin-inline:calc((100% - var(--ww)) / 2)}
+   4 in one row, a bit smaller than cxg’s 357, 32 between them; the row is wider than the text column and centred. */
+.grid{--cw:300px;--g:32px;--ww:min(calc(var(--cw) * 4 + var(--g) * 3),calc(100vw - 56px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);width:var(--ww);margin-inline:calc((100% - var(--ww)) / 2)}
 .card{text-decoration:none;display:grid;grid-template-rows:auto 1fr;border-radius:22px;border:1px solid var(--rule);overflow:hidden;
   background:color-mix(in srgb,var(--pl,var(--panel)) 40%,var(--bg));transition:background-color .5s ease,border-color .5s ease}
 @media (prefers-color-scheme:dark){.card{background:color-mix(in srgb,var(--pd,var(--panel)) 40%,var(--bg))}}
