@@ -30,15 +30,15 @@ footer.solo{justify-content:center;align-items:center}
 .work .label{margin-bottom:24px}
 /* the case cards, as the vertical cards on cesarxgarcia.com (his call 2026-12-07): the whole card is the tinted panel,
    2 phones stacked inside that open a little on load and fan on hover, the copy inside the card below them.
-   4 in one row, a bit smaller than cxg’s 357, 32 between them; the row is wider than the text column and centred. */
-.grid{--cw:300px;--g:32px;--ww:min(calc(var(--cw) * 4 + var(--g) * 3),calc(100vw - 56px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);width:var(--ww);margin-inline:calc((100% - var(--ww)) / 2)}
-.card{text-decoration:none;display:grid;grid-template-rows:auto 1fr;border-radius:22px;border:1px solid var(--rule);overflow:hidden;
+   4 in one row at 80% of a cxg card (357x658 there, 286x526 here), 24 between them; the row is wider than the text column and centred. */
+.grid{--cw:286px;--g:24px;--ww:min(calc(var(--cw) * 4 + var(--g) * 3),calc(100vw - 56px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);width:var(--ww);margin-inline:calc((100% - var(--ww)) / 2)}
+.card{text-decoration:none;display:grid;grid-template-rows:auto 1fr;aspect-ratio:357/658;border-radius:22px;border:1px solid var(--rule);overflow:hidden;
   background:color-mix(in srgb,var(--pl,var(--panel)) 40%,var(--bg));transition:background-color .5s ease,border-color .5s ease}
 @media (prefers-color-scheme:dark){.card{background:color-mix(in srgb,var(--pd,var(--panel)) 40%,var(--bg))}}
 /* hovering one card dissolves the others; the hovered one keeps its panel */
 .grid:has(.card:hover,.card:focus-visible) .card:not(:hover):not(:focus-visible){background:transparent;border-color:transparent;transition:background-color .3s ease,border-color .3s ease}
-.card .shot{display:flex;justify-content:center;padding:40px 18px 22px}
-.card .pair{--x:14%;--rf:0deg;--rb:0deg;position:relative;width:56%;aspect-ratio:462/1000}
+.card .shot{display:flex;justify-content:center;padding:38px 18px 21px}
+.card .pair{--x:14%;--rf:0deg;--rb:0deg;position:relative;width:64%;aspect-ratio:462/1000}
 .card.in .pair{--x:20%}
 .card.in:hover .pair,.card.in:focus-visible .pair{--rf:-.64deg;--rb:.8deg}
 .card .pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 130%;transition:transform 1.1s cubic-bezier(.25,.6,.3,1);filter:drop-shadow(0 8px 18px rgba(0,0,0,.2))}
@@ -48,7 +48,7 @@ html.ready .card .pair img{transition:transform .161s cubic-bezier(.4,0,.2,1)}
 html.ready .card:hover .pair img,html.ready .card:focus-visible .pair img{transition:transform .45s cubic-bezier(.04,0,.59,1)}
 @media (prefers-reduced-motion:reduce){.card .pair img{transition:none !important}}
 .card .txt{padding:22px 26px 30px}
-@media (max-width:1000px){.grid{--ww:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}}
+@media (max-width:1000px){.grid{--ww:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.card{aspect-ratio:auto}}
 .card.wide{grid-column:1/-1}
 .card.wide .shot{aspect-ratio:auto;height:clamp(110px,15vw,170px);padding:0;color:var(--soft);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .card.soon:hover .shot img{transform:none}
