@@ -1,7 +1,7 @@
 /* Clarusac: one quiet system. Home is the agency front; case pages follow the 2020 folio style
    (hero, bold title, role and facts beside a short intro, then a narrow text column between full-width images). */
 :root{--ink:#111;--body:#5c5c5c;--soft:#8a8a8a;--rule:#e4e4e4;--bg:#fff;--panel:#f3f3f1;--accent:#111}
-@media (prefers-color-scheme:dark){:root{--ink:#f2f2f2;--body:#b5b5b5;--soft:#8a8a8a;--rule:#2a2a2a;--bg:#0f0f0f;--panel:#181818;--accent:#f2f2f2}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f2f2f2;--body:#b5b5b5;--soft:#8a8a8a;--rule:#2a2a2a;--bg:#0f0f0f;--panel:#181818;--accent:#f2f2f2}}:root[data-theme="dark"]{--ink:#f2f2f2;--body:#b5b5b5;--soft:#8a8a8a;--rule:#2a2a2a;--bg:#0f0f0f;--panel:#181818;--accent:#f2f2f2}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--body);font:15px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -34,7 +34,7 @@ footer.solo{justify-content:center;align-items:center}
 .grid{--cw:286px;--g:24px;--ww:min(calc(var(--cw) * 4 + var(--g) * 3),calc(100vw - 56px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);width:var(--ww);margin-inline:calc((100% - var(--ww)) / 2)}
 .card{text-decoration:none;display:grid;grid-template-rows:auto 1fr;aspect-ratio:357/653;border-radius:22px;border:1px solid var(--rule);overflow:hidden;
   background:color-mix(in srgb,var(--pl,var(--panel)) 40%,var(--bg));transition:background-color .5s ease,border-color .5s ease}
-@media (prefers-color-scheme:dark){.card{background:color-mix(in srgb,var(--pd,var(--panel)) 40%,var(--bg))}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card{background:color-mix(in srgb,var(--pd,var(--panel)) 40%,var(--bg))}}:root[data-theme="dark"] .card{background:color-mix(in srgb,var(--pd,var(--panel)) 40%,var(--bg))}
 /* hovering one card dissolves the others; the hovered one keeps its panel */
 .grid:has(.card:hover,.card:focus-visible) .card:not(:hover):not(:focus-visible){background:transparent;border-color:transparent;transition:background-color .3s ease,border-color .3s ease}
 .card .shot{display:flex;justify-content:center;padding:53px 18px 21px}   /* 53: +3, as cxg went 48 to 51 (his call 2026-12-07) */   /* top and bottom gaps in the ratio of the cxg bottom cards (his call 2026-12-07) */
