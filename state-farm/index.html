@@ -1872,6 +1872,12 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 .cs-text h2::before{content:"";display:inline-block;width:7px;height:1cap;margin-left:-25px;margin-right:18px;background:var(--mk);vertical-align:baseline}
 @media (max-width:900px){.cs-text h2::before{display:none}}
 </style>
+<!--clarus-fx--><style>
+.cs-panel{border-radius:12px}
+.cs-panel{position:relative;overflow:hidden;isolation:isolate}
+.cs-panel>canvas.px{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
+:where(.cs) :is(.cs-sh,.cs-code){filter:none!important;box-shadow:0 4px 14px rgba(10,8,30,.09),0 1px 3px rgba(10,8,30,.08)!important}:where(.cs) img.cs-shot{filter:drop-shadow(0 4px 14px rgba(10,8,30,.09)) drop-shadow(0 1px 3px rgba(10,8,30,.08))!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :where(.cs) :is(.cs-sh,.cs-code){box-shadow:0 4px 14px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.22)!important}:root:not([data-theme="light"]) :where(.cs) img.cs-shot{filter:drop-shadow(0 4px 14px rgba(0,0,0,.30)) drop-shadow(0 1px 3px rgba(0,0,0,.22))!important}}:root[data-theme="dark"] :where(.cs) :is(.cs-sh,.cs-code){box-shadow:0 4px 14px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.22)!important}:root[data-theme="dark"] :where(.cs) img.cs-shot{filter:drop-shadow(0 4px 14px rgba(0,0,0,.30)) drop-shadow(0 1px 3px rgba(0,0,0,.22))!important}
+</style><!--clarus-fx-->end
 </head><body>
 
 <div class="cs">
@@ -5571,4 +5577,85 @@ lay();window.addEventListener('resize',lay);
 if(window.ResizeObserver){var r=new ResizeObserver(lay);s.forEach(function(e){r.observe(e);});}
 })();
 </script>
+<!--clarus-fx--><script>window.PXO={noShimmer:true,acc:'#fc2929'};
+/* pixel map v2: fluid. A domain-warped noise field (part camo, part liquid) sampled on a coarse grid and cut into a few flat
+   levels, so every edge steps in pixels. It drifts like a river, very slowly, left to right. Colours come only from the page's
+   accents (--acc, --acc2, --panel). Still for reduced motion; paused off screen. */
+(function(){
+/* options (window.PXO, set by a page before this script; Penfold sets none): screensOnly = only panels with a screen get
+   the river, word panels stay as they are; noShimmer = no glass glints; acc / acc2 = the accents when the page has no --acc */
+var O=window.PXO||{},AC=O.acc||'var(--acc)',AC2=O.acc2||O.acc||'var(--acc2)';
+var K='pfPix3',D={cell:6,levels:12,edge:16,lift:80,scale:340,warp:96,speed:12,glow:30,radius:12,tw:1.5,to:32,tm:'screen',tb:3,txl:60,sh:60};
+var V=Object.assign({},D);   /* every value locked (his calls 12-07); no knobs, nothing stored overrides them */
+var PS=[].slice.call(document.querySelectorAll('.cs-panel:not(.px-off):not(.cf-bare)'));   /* px-off / cf-bare (Confirmo's chart): no river, no ground (his "leave this one without bg... like it was", 12-07) */if(O.screensOnly)PS=PS.filter(function(el){return el.classList.contains('px-on')||el.querySelector('img,video,iframe,.cs-scr')});   /* px-on: a chart panel that floats on the river too */if(!PS.length)return;var p=PS[0];
+var S=PS.map(function(el,k){var c=document.createElement('canvas');c.className='px';c.setAttribute('aria-hidden','true');el.prepend(c);var rr=function(n){n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)};return {el:el,cv:c,x:c.getContext('2d'),im:null,cols:0,rows:0,seen:false,ox:0,oy:0,sx:rr(k+1)*900,sy:rr(k+51)*900,a:(rr(k+101)-.5)*.87,sp:.8+rr(k+151)*.4,txt:!el.classList.contains('px-on')&&!el.querySelector('img,video,iframe,.cs-scr')}});
+var one=document.createElement('canvas');one.width=one.height=1;var oc=one.getContext('2d',{willReadFrequently:true});
+function rgb(css){var e=document.createElement('i');e.style.cssText='position:absolute;width:0;height:0;color:'+css;p.append(e);
+  var c=getComputedStyle(e).color;e.remove();oc.clearRect(0,0,1,1);oc.fillStyle=c;oc.fillRect(0,0,1,1);return [].slice.call(oc.getImageData(0,0,1,1).data,0,3)}
+/* value noise */
+var P=new Uint8Array(512);(function(){var a=[];for(var i=0;i<256;i++)a[i]=i;var s=7;for(i=255;i>0;i--){s=(s*16807)%2147483647;var j=s%(i+1),t=a[i];a[i]=a[j];a[j]=t}for(i=0;i<512;i++)P[i]=a[i&255]})();
+function h(i,j){return P[(P[i&255]+j)&255]/255}
+function n2(x,y){var i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  var a=h(i,j),b=h(i+1,j),c=h(i,j+1),d=h(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,y){return n2(x,y)*.57+n2(x*2.03+5.2,y*2.03+1.3)*.29+n2(x*4.01+9.7,y*4.01+3.1)*.14}
+var A,B,AT,cols=0,rows=0,im,t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,last=0;
+function colours(){var de=document.documentElement,dark=de.dataset.theme==='dark'||(de.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  A=rgb('color-mix(in srgb,'+AC+' '+(dark?V.edge*.45:V.edge)+'%,var(--panel))');
+  B=rgb(dark?'color-mix(in srgb,#fff '+(V.lift/8)+'%,var(--panel))':'color-mix(in srgb,color-mix(in srgb,'+AC2+' 12%,#fff) '+V.lift+'%,var(--panel))');AT=A.map(function(a,z){return Math.round(a+(B[z]-a)*V.txl/100)})}
+function size(){S.forEach(function(s){var r=s.el.getBoundingClientRect();s.cols=Math.ceil(r.width/V.cell);s.rows=Math.ceil(r.height/V.cell);s.ox=Math.round((r.left+scrollX)/V.cell);s.oy=Math.round((r.top+scrollY)/V.cell);if(!s.cols||!s.rows){s.im=null;return}s.cv.width=s.cols;s.cv.height=s.rows;s.im=s.x.createImageData(s.cols,s.rows)})}
+/* tide (his ask 12-07): now and then the river runs a little faster or a little slower, then settles back. When it comes
+   (every 5 to 14s), which way and by how much (10 to 35%), and how long it lasts (3 to 8s) are all random; it swells and
+   fades on a smooth curve. The river runs on its own clock, so a change of pace never jumps the flow. */
+var clk=0,cl=null,td={at:0,amp:0,dur:1,next:0};function rnd(a,b){return a+Math.random()*(b-a)}
+function tide(now){if(!td.next)td.next=now+rnd(5000,14000);if(now>=td.next&&!td.at){td.at=now;td.amp=(Math.random()<.5?-1:1)*rnd(.1,.35);td.dur=rnd(3000,8000)}
+  if(!td.at)return 0;var p=(now-td.at)/td.dur;if(p>=1){td.at=0;td.next=now+rnd(5000,14000);return 0}var b=Math.sin(Math.PI*p);return td.amp*b*b}
+function clock(now){if(cl===null)cl=now;var dt=Math.min(.2,Math.max(0,(now-cl)/1000));cl=now;clk+=dt*(1+tide(now));return clk}
+function frame(now,all){var tt=still?0:clock(now)*V.speed/1000,s=V.scale/V.cell,w=V.warp/50,L=Math.max(2,V.levels),g=V.glow/100;
+  var bf=function(P,i,j,t,raw){var X=i/s+P.sx,Y=j/s+P.sy,T=t*P.sp,ca=Math.cos(P.a),sa=Math.sin(P.a);
+    var qx=fbm(X-T*ca,Y-T*sa+T*.15),qy=fbm(X+4.1-T*.7*ca,Y+2.7-T*.7*sa),f=fbm(X+w*2*qx-T*2.2*ca,Y+w*1.4*qy-T*2.2*sa);
+    var dx=(i+.5-P.cols/2)/(P.cols*.55),dy=(j+.5-P.rows*.45)/(P.rows*.9),c=Math.max(0,1-Math.sqrt(dx*dx+dy*dy));
+    var v=Math.min(1,Math.max(0,(f-.28)/.44))*(1-g)+c*g;return raw?v:Math.round(v*(L-1))/(L-1)};
+  if(!all&&!O.noShimmer)shimmer(now,tt,bf);
+  S.forEach(function(P){if(!P.im||!(all||(P.seen&&!P.txt)))return;var cols=P.cols,rows=P.rows,im=P.im,A0=P.txt?AT:A,t=P.txt?0:tt;   /* text-only panels: drawn once, still, lighter */
+  for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){
+    var X=i/s+P.sx,Y=j/s+P.sy,T=t*P.sp,ca=Math.cos(P.a),sa=Math.sin(P.a);   /* each panel: its own spot in the field, direction and speed */
+    var qx=fbm(X-T*ca,Y-T*sa+T*.15),qy=fbm(X+4.1-T*.7*ca,Y+2.7-T*.7*sa);                 /* the warp: what makes it liquid */
+    var f=fbm(X+w*2*qx-T*2.2*ca,Y+w*1.4*qy-T*2.2*sa);                                  /* the flow runs left to right */
+    var dx=(i+.5-cols/2)/(cols*.55),dy=(j+.5-rows*.45)/(rows*.9),c=Math.max(0,1-Math.sqrt(dx*dx+dy*dy));
+    var v=Math.min(1,Math.max(0,(f-.28)/.44))*(1-g)+c*g;                    /* glow: light gathers in the middle of each panel */
+    var q=Math.round(v*(L-1))/(L-1),k=(j*cols+i)*4;
+    for(var z=0;z<3;z++)im.data[k+z]=Math.round(A0[z]+(B[z]-A0[z])*q);im.data[k+3]=255}
+  P.x.putImageData(im,0,0)})}
+/* the shimmer on every glass stroke: two soft glints on the ring, turned only by scroll and movement; the ring lights up wherever a light crest of the
+   liquid passes under it. Sampled at 36 points round the ring from the same field the panel draws, so it moves with the river. */
+var MK=new WeakMap();
+function shimmer(now,tt,bf){var st=V.sh/100;document.querySelectorAll('.hx-tag,.web-prev,.pf-iter .st-pl').forEach(function(el){
+  var pe=el.closest('.cs-panel'),P=null;for(var n=0;n<S.length;n++)if(S[n].el===pe){P=S[n];break}
+  if(!st){el.style.removeProperty('--sh');return}
+  var e=el.getBoundingClientRect();if(!e.width||e.bottom<0||e.top>innerHeight)return;
+  var o=MK.get(el);if(!o){o={m:rgb(getComputedStyle(el).getPropertyValue('--mk')||'var(--acc)'),y:e.top+scrollY,rot:0};MK.set(el,o)}var m=o.m;
+  o.rot+=(e.top+scrollY-o.y)*.011;o.y=e.top+scrollY;   /* when the glass moves (the Combine plate sliding row to row) its glints roll with it */
+  var sc=Math.max(-1,Math.min(1,((e.top+e.height/2)/innerHeight-.5)*2))*-.785;   /* and with the scroll, a quarter turn across the window, as on Confirmo */
+  var pr=P&&P.im?P.el.getBoundingClientRect():null,t=P&&P.txt?0:tt,ph=o.rot+sc,   /* the glints never run on their own: only scroll and the glass's own movement turn them */
+  cx=e.width/2,cy=e.height/2,out=[];
+  var Ls=[],lo=1,hi=0;for(var a=0;a<=36;a++){var th=a/36*Math.PI*2,dx=Math.sin(th),dy=-Math.cos(th),k=Math.min(cx/Math.max(1e-3,Math.abs(dx)),cy/Math.max(1e-3,Math.abs(dy)));
+    var Lq=pr?bf(P,(e.left+cx+dx*k-pr.left)/V.cell,(e.top+cy+dy*k-pr.top)/V.cell,t,1):.5;Ls.push(Lq);lo=Math.min(lo,Lq);hi=Math.max(hi,Lq)}
+  for(a=0;a<=36;a++){th=a/36*Math.PI*2;Lq=Ls[a];
+    var d1=Math.atan2(Math.sin(th-ph),Math.cos(th-ph)),d2=Math.atan2(Math.sin(th-ph-Math.PI),Math.cos(th-ph-Math.PI));
+    var sw=Math.exp(-d1*d1/.18)+.7*Math.exp(-d2*d2/.18),cr=Math.min(1,Math.max(0,(Lq-lo)/(hi-lo+.12)));
+    cr=cr*cr*(3-2*cr);var G=Math.min(1,st*(cr*.6+sw*.3*Lq));   /* the flow behind drives it: the ring catches light where the river under it is lightest, so the glint travels as the river flows; the scroll glints show only faintly */
+    out.push('rgb(255 255 255/'+(G*.95).toFixed(3)+') '+(a*10)+'deg')}
+  el.style.setProperty('--sh','conic-gradient('+out.join(',')+')')})}
+function loop(now){if(!document.hidden&&now-last>66){last=now;frame(now)}if(!still)requestAnimationFrame(loop)}
+function corners(){var r=document.documentElement.style;r.setProperty('--pr',V.radius+'px');r.setProperty('--tw',V.tw+'px');r.setProperty('--to',V.to/100);r.setProperty('--tm',V.tm);r.setProperty('--tb',V.tb+'px')}corners();
+function redo(){colours();size();var n=performance.now();frame(n,true);frame(n)}
+var ro=new ResizeObserver(function(){size();frame(performance.now(),true)});S.forEach(function(s){ro.observe(s.el)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redo);
+new MutationObserver(redo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){S.forEach(function(s){if(s.el===e.target)s.seen=e.isIntersecting})})});S.forEach(function(s){io.observe(s.el)});
+window.__px={V:V,redo:redo};   /* tuning hook: a lab page sets V.* and calls redo() (Mara colour tune, 12-08) */
+redo();if(!still)requestAnimationFrame(loop)})();
+
+</script>
+<!--clarus-fx-->end
 </body></html>
