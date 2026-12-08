@@ -1892,6 +1892,11 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hx-tag{color:color-mix(in srgb,var(--tg) 45%,#fff);background:color-mix(in srgb,var(--tg) 10%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
 :root[data-theme="dark"] .hx-tag{color:color-mix(in srgb,var(--tg) 45%,#fff);background:color-mix(in srgb,var(--tg) 10%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
+
+.cs h1 em{font-style:normal;background:linear-gradient(115deg,var(--tg) 10%,color-mix(in srgb,var(--tg) 78%,#000) 78%);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:color-mix(in srgb,var(--tg) 78%,#000)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs h1 em{background-image:linear-gradient(115deg,color-mix(in srgb,var(--tg) 25%,#fff) 10%,color-mix(in srgb,var(--tg) 70%,#fff) 78%)}}
+:root[data-theme="dark"] .cs h1 em{background-image:linear-gradient(115deg,color-mix(in srgb,var(--tg) 25%,#fff) 10%,color-mix(in srgb,var(--tg) 70%,#fff) 78%)}
 </style><!--clarus-fx-end-->
 </head><body>
 
@@ -1914,7 +1919,7 @@ html body .cs>main{padding-top:44px}}
 </style><div class="flag"><div class="lft"><a class="navhome" href="/">CLARUS</a><span class="thsw pjsw" role="group" aria-label="Project"><a href="/confirmo/">Confirmo</a><a href="/orbispay/">OrbisPay</a><a href="/trust-wallet/">Trust Wallet</a><a class="on" href="/state-farm/" aria-current="page">State Farm</a></span></div><details class="pjx"><summary>State Farm <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></summary></details><nav class="pjd" aria-label="Projects"><a href="/confirmo/">Confirmo</a><a href="/orbispay/">OrbisPay</a><a href="/trust-wallet/">Trust Wallet</a><a class="on" href="/state-farm/">State Farm</a></nav><details class="bgr"><summary aria-label="Menu"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg><span class="bn">State Farm</span></summary></details><nav class="tops"><a href="https://www.linkedin.com/company/clarusac" target="_blank" rel="noopener"><span class="hlf">Linked</span>In</a><a href="mailto:hello@clarusac.com">Contact</a><span class="thsw" id="thsw" role="group" aria-label="Theme"></span></nav></div><!--clarus-nav-end-->
 <main>
 <header class="cs-top">
-  <h1>One screenshot in.<br>The whole app out.</h1>
+  <h1>One screenshot in.<br>The <em>whole app out.</em></h1>
   <p class="cs-lede">We were asked to improve the app State Farm’s claims agents use all day in the field: a client leaves a message, the agent listens, calls back and keeps a note.</p>
   <dl class="cs-facts">
     <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
