@@ -83,8 +83,8 @@ body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica 
 :root[data-theme="dark"]{--bg:color-mix(in srgb,#1c7a4a 4%,#121211);--panel:color-mix(in srgb,#1c7a4a 8%,#1d1c1b);--rule:color-mix(in srgb,#1c7a4a 14%,#2c2b29)}
 :root[data-theme="light"]{--bg:color-mix(in srgb,#1c7a4a 3%,#ffffff);--panel:color-mix(in srgb,#1c7a4a 7%,#efeeeb);--rule:color-mix(in srgb,#1c7a4a 12%,#dfddd8)}
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090c0a;--panel:#26332c;--rule:#1b2620}}
-:root[data-theme="dark"]{--bg:#090c0a;--panel:#26332c;--rule:#1b2620}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121713;--panel:#222f28;--rule:#1b2620;--pxlift:120}}
+:root[data-theme="dark"]{--bg:#121713;--panel:#222f28;--rule:#1b2620;--pxlift:120}
 
 .cs{padding-top:28px}
 .cs-site{padding-bottom:clamp(48px,8vw,104px)}
@@ -209,7 +209,7 @@ function fbm(x,y){return n2(x,y)*.57+n2(x*2.03+5.2,y*2.03+1.3)*.29+n2(x*4.01+9.7
 var A,B,AT,cols=0,rows=0,im,t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,last=0;
 function colours(){var de=document.documentElement,dark=de.dataset.theme==='dark'||(de.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
   A=rgb('color-mix(in srgb,'+AC+' '+(dark?V.edge*.45:V.edge)+'%,var(--panel))');
-  B=rgb(dark?'color-mix(in srgb,#fff '+(V.lift/8)+'%,var(--panel))':'color-mix(in srgb,color-mix(in srgb,'+AC2+' 12%,#fff) '+V.lift+'%,var(--panel))');AT=A.map(function(a,z){return Math.round(a+(B[z]-a)*V.txl/100)})}
+  B=rgb(dark?'color-mix(in srgb,#fff '+((parseFloat(getComputedStyle(de).getPropertyValue('--pxlift'))||V.lift)/8)+'%,var(--panel))':'color-mix(in srgb,color-mix(in srgb,'+AC2+' 12%,#fff) '+V.lift+'%,var(--panel))');AT=A.map(function(a,z){return Math.round(a+(B[z]-a)*V.txl/100)})}
 function size(){S.forEach(function(s){var r=s.el.getBoundingClientRect();s.cols=Math.ceil(r.width/V.cell);s.rows=Math.ceil(r.height/V.cell);s.ox=Math.round((r.left+scrollX)/V.cell);s.oy=Math.round((r.top+scrollY)/V.cell);if(!s.cols||!s.rows){s.im=null;return}s.cv.width=s.cols;s.cv.height=s.rows;s.im=s.x.createImageData(s.cols,s.rows)})}
 /* tide (his ask 12-07): now and then the river runs a little faster or a little slower, then settles back. When it comes
    (every 5 to 14s), which way and by how much (10 to 35%), and how long it lasts (3 to 8s) are all random; it swells and
@@ -261,7 +261,7 @@ var ro=new ResizeObserver(function(){size();frame(performance.now(),true)});S.fo
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redo);
 new MutationObserver(redo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){S.forEach(function(s){if(s.el===e.target)s.seen=e.isIntersecting})})});S.forEach(function(s){io.observe(s.el)});
-window.__px={V:V,redo:redo};   /* tuning hook: a lab page sets V.* and calls redo() (Mara colour tune, 12-08) */
+window.__px={V:V,redo:redo};   /* a page can set its own dark liquid light with the CSS variable --pxlift (Trust Wallet, his call 12-08) */   /* tuning hook: a lab page sets V.* and calls redo() (Mara colour tune, 12-08) */
 redo();if(!still)requestAnimationFrame(loop)})();
 
 </script>
