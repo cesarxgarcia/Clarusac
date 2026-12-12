@@ -16,7 +16,7 @@ header.top .logo svg{height:26px;width:auto;display:block}
 header.top .tops{display:flex;align-items:center;gap:22px}
 header.top .tops a{font:700 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none;white-space:nowrap;transition:color .15s}
 header.top .tops a:hover{color:var(--ink)}
-footer{border-top:1px solid var(--rule);margin-top:120px;padding:28px 0 48px;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+footer{border-top:1px solid var(--rule);margin-top:120px;padding:28px 0 48px;display:flex;justify-content:space-between;font-size:var(--f-copy);color:var(--soft)}   /* --f-copy: the © line size, /foundation.css */
 footer a{text-decoration:none}
 footer.solo{justify-content:center;align-items:center}
 

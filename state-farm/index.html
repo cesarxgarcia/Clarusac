@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en" class="csp clarus"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>State Farm · Clarusac</title>
 <meta name="description" content="State Farm’s claims voicemail app, rebuilt from one screenshot.">
 <link rel="icon" href="../assets/favicon.svg">
@@ -1791,134 +1791,36 @@ ul{list-style:none}
 .leading-\[55px\]{line-height:55px}
 .leading-\[5px\]{line-height:5px}
 .leading-\[81px\]{line-height:81px}
+</style>
+<link rel="stylesheet" href="/navbar.css"><link rel="stylesheet" href="/harmony.css?v=09ca90cd"><link rel="stylesheet" href="/geist.css"><link rel="stylesheet" href="/foundation.css?v=4094e066">
+<style>
 
-/* ---- the page (new). Screens inside .cs-in are Figma layers and keep the Figma classes below. ---- */
-:root{--bg:#ffffff;--ink:#141413;--body:#4f4d49;--soft:#8c8a85;--rule:#dfddd8;--panel:#efeeeb}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121211;--ink:#f3f2ee;--body:#b9b6b0;--soft:#85827c;--rule:#2c2b29;--panel:#1d1c1b;color-scheme:dark}
-body{background:var(--bg);color:var(--body);font:400 18px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.cs{max-width:1328px;margin:0 auto;padding-block:clamp(48px,9vw,120px) clamp(72px,10vw,140px);padding-left:max(clamp(20px,5vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,5vw,64px),env(safe-area-inset-right,0px))}
-.cs h1,.cs h2{font-family:"Inter Tight",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;color:var(--ink);text-wrap:balance}
-.cs h1{font-size:clamp(38px,6.4vw,88px);line-height:1.03;letter-spacing:-.022em;max-width:17ch}
-.cs-lede{margin-top:clamp(24px,3vw,40px);font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink)}
-.cs-facts{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px;border-top:1px solid var(--rule)}
-.cs-facts div{padding-top:16px}
-.cs-facts dt{font-size:14px;color:var(--soft)}
-.cs-facts dd{margin-top:2px;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
-.cs-panel{margin-top:clamp(32px,5vw,64px);background:var(--panel);border-radius:6px;padding:clamp(24px,6vw,88px)}
-.cs-hero{padding-block:clamp(24px,4vw,56px) 0;display:flex;justify-content:center}
-.cs section{margin-top:clamp(96px,13.4vw,192px)}
-.cs section>.cs-panel{margin-top:clamp(48px,6.7vw,96px)}   /* the v14 air (his call 2026-12-06): 192 between sections, 96 text to panel, 28 between paragraphs, 48 between screens */
-.cs-text{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(32px,6vw,96px);align-items:start}
-.cs-text h2{font-size:clamp(28px,3.5vw,48px);line-height:1.1;letter-spacing:-.018em;max-width:16ch}
-.cs-text div{max-width:52ch;padding-top:.35em}
-.cs-text p+p{margin-top:1.55em}
-/* a Figma layer at true size, scaled to its box by the script at the end */
-.cs-scr{position:relative;width:100%;margin-inline:auto;overflow:hidden}
-.cs-in{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--panel);text-align:left;line-height:1.5}
+/* State Farm's own CSS, after ~/Claude/ClarusCases/foundation.css (the shared rules and values, since 2026-12-12) */
+.cs-panel{padding:clamp(24px,6vw,88px)}
 /* no outer stroke on the screens (his call 2026-12-01): the frames' own borders go transparent */
 .cs-in [data-node-id="68:16962"],.cs-in [data-node-id="68:17020"],.cs-in [data-node-id="68:17070"],.cs-in [data-node-id="68:17120"],.cs-in [data-node-id="68:15236"],.cs-in [data-node-id="68:15262"],.cs-in [data-node-id="68:15380"],.cs-in [data-node-id="68:15163"],.cs-in [data-node-id="68:15165"]{border-color:transparent}
-/* a light shadow under each screen (his call 2026-12-01): code sprites that know their corner radius, and pictures */
-.cs-sh{box-shadow:0 12px 30px rgba(0,0,0,.09),0 2px 6px rgba(0,0,0,.05)}
-.cs-shot{filter:drop-shadow(0 10px 20px rgba(0,0,0,.10)) drop-shadow(0 2px 4px rgba(0,0,0,.05))}
-.cs-row{display:grid;gap:clamp(20px,3vw,40px) clamp(16px,3.4vw,48px)}
 .cs-1{grid-template-columns:minmax(0,300px);justify-content:center}
-.cs-3{grid-template-columns:repeat(3,1fr);max-width:1020px;margin-inline:auto}
-.cs-4{grid-template-columns:repeat(4,1fr)}
-.cs-row figure{display:flex;flex-direction:column;min-width:0}
-.cs-end figure{justify-content:flex-end}
-.cs-row figcaption{margin-top:16px;font-size:14px;line-height:1.45;color:var(--body);max-width:30ch}
 .cs-end figcaption{min-height:2.9em}
-.cs-row figcaption b{font-weight:600;color:var(--ink)}
-.cs-3 figcaption b{font-variant-numeric:tabular-nums}
-.cs-brief{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
-.cs-lists{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(24px,4vw,56px);align-items:start}
-.cs-list h3{font-size:14px;font-weight:400;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
-.cs-list li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.4;color:var(--ink)}
-.cs-last{padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
-@media (max-width:860px){
-  .cs-text{grid-template-columns:1fr}
-  .cs-4{grid-template-columns:repeat(2,1fr)}
-  .cs-lists{grid-template-columns:1fr}
-  .cs-facts{grid-template-columns:repeat(2,1fr)}
-  .cs-facts div{padding-bottom:16px}
-}
-@media (max-width:600px){
-  .cs-1{grid-template-columns:minmax(0,260px)}
-  .cs-3{gap:12px}
-  .cs-3 figcaption{font-size:12px}
-}
+.cs-3 figcaption b{margin-right:0}
+@media (max-width:600px){.cs-1{grid-template-columns:minmax(0,260px)}}
 @supports (color:color-mix(in srgb,red,blue)){
 :root{--bg:color-mix(in srgb,#fc2929 3%,#ffffff);--panel:color-mix(in srgb,#fc2929 7%,#efeeeb);--rule:color-mix(in srgb,#fc2929 12%,#dfddd8)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:color-mix(in srgb,#fc2929 4%,#121211);--panel:color-mix(in srgb,#fc2929 8%,#1d1c1b);--rule:color-mix(in srgb,#fc2929 14%,#2c2b29)}}
 :root[data-theme="dark"]{--bg:color-mix(in srgb,#fc2929 4%,#121211);--panel:color-mix(in srgb,#fc2929 8%,#1d1c1b);--rule:color-mix(in srgb,#fc2929 14%,#2c2b29)}
 :root[data-theme="light"]{--bg:color-mix(in srgb,#fc2929 3%,#ffffff);--panel:color-mix(in srgb,#fc2929 7%,#efeeeb);--rule:color-mix(in srgb,#fc2929 12%,#dfddd8)}
 }
-
-.cs{padding-top:28px}
-.cs-site{padding-bottom:clamp(48px,8vw,104px)}
-.cs-site a{display:inline-block;color:var(--ink)}
-.cs-site svg{height:26px;width:auto;display:block}
-.cs-foot{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--rule);padding-top:28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:16px;font-size:15px}
-.cs-foot a{color:var(--ink);text-decoration:none}
-.cs-foot a:last-child{text-align:right}
-.cs-foot span{font-size:13px;color:var(--soft)}
 /* accent bar left of the section titles (his call 2026-12-07) */
 :root{--mk:#fc2929}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mk:#fc2929}}
 :root[data-theme="dark"]{--mk:#fc2929}
-.cs-text h2::before{content:"";display:inline-block;width:7px;height:1cap;margin-left:-25px;margin-right:18px;background:var(--mk);vertical-align:baseline}
-@media (max-width:900px){.cs-text h2::before{display:none}}
 </style>
 <!--clarus-fx--><style>
 :root{--tg:#fc2929}
-.cs-panel{border-radius:12px}
-.cs-panel{position:relative;overflow:hidden;isolation:isolate}
-.cs-panel>canvas.px{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
-@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:block;src:url(/fonts/Geist-Variable.woff2) format('woff2')}@font-face{font-family:'Geist';font-style:italic;font-weight:100 900;font-display:block;src:url(/fonts/Geist-Italic-Variable.woff2) format('woff2')}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:block;src:url(/fonts/GeistMono-Variable.woff2) format('woff2')}body,.cs h1,.cs h2,.cs h3,.cx-mark,.cx-links a,.cx-stats b{font-family:'Geist',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.cs figcaption,.cs figcaption *{font-family:'Geist Mono',ui-monospace,monospace}
-.cs-row{column-gap:clamp(16px,3.4vw,48px)}.cs-text a{color:var(--ink);text-underline-offset:3px}.cs .cs-row figcaption{font-size:14px;line-height:1.45;margin-top:16px}@media (max-width:600px){.cs .cs-row{row-gap:18px;column-gap:18px}.cs .cf-eq,.cs .cf-eq .cf-grp{gap:18px}.cs .cs-row figcaption,.cs .cf-eq figcaption{font-size:12px;line-height:1.45}}
-@media (min-width:901px){.cs .cs-facts{grid-template-columns:repeat(5,auto);justify-content:space-between}}
-:where(.cs) :is(.cs-sh,.cs-code){filter:none!important;box-shadow:0 4px 14px rgba(10,8,30,.09),0 1px 3px rgba(10,8,30,.08)!important}:where(.cs) img.cs-shot{filter:drop-shadow(0 4px 14px rgba(10,8,30,.09)) drop-shadow(0 1px 3px rgba(10,8,30,.08))!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :where(.cs) :is(.cs-sh,.cs-code){box-shadow:0 4px 14px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.22)!important}:root:not([data-theme="light"]) :where(.cs) img.cs-shot{filter:drop-shadow(0 4px 14px rgba(0,0,0,.30)) drop-shadow(0 1px 3px rgba(0,0,0,.22))!important}}:root[data-theme="dark"] :where(.cs) :is(.cs-sh,.cs-code){box-shadow:0 4px 14px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.22)!important}:root[data-theme="dark"] :where(.cs) img.cs-shot{filter:drop-shadow(0 4px 14px rgba(0,0,0,.30)) drop-shadow(0 1px 3px rgba(0,0,0,.22))!important}
-
-.hx2{display:flex;justify-content:center;gap:clamp(16px,3.4vw,49px)}
-.hx2 img{display:block;margin:0;width:min(310px,calc(50% - 8px));height:auto}
-.hx-cap{margin:clamp(36px,4.5vw,64px) 0 0;text-align:center}
-.hx-tag{position:relative;display:inline-flex;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font:500 13px/1 Inter,sans-serif;text-decoration:none;
-  color:color-mix(in srgb,var(--tg) 72%,#000);background:color-mix(in srgb,var(--tg) 7%,transparent);border:0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(40,20,90,.06),0 8px 24px -12px color-mix(in srgb,var(--tg) 18%,transparent);transition:background .3s}
-.hx-tag:hover{background:color-mix(in srgb,var(--tg) 12%,transparent)}
-.hx-tag:focus-visible{outline:2px solid var(--tg);outline-offset:2px}
-.hx-tag svg{flex:none}
-.hx-tag::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
-  background:conic-gradient(from 290deg,rgba(255,255,255,.5) 0deg,color-mix(in srgb,var(--tg) 24%,transparent) 30deg,color-mix(in srgb,var(--tg) 20%,transparent) 150deg,rgba(255,255,255,.42) 180deg,color-mix(in srgb,var(--tg) 22%,transparent) 210deg,color-mix(in srgb,var(--tg) 25%,transparent) 330deg,rgba(255,255,255,.5) 360deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hx-tag{color:color-mix(in srgb,var(--tg) 45%,#fff);background:color-mix(in srgb,var(--tg) 10%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}}
-:root[data-theme="dark"] .hx-tag{color:color-mix(in srgb,var(--tg) 45%,#fff);background:color-mix(in srgb,var(--tg) 10%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px -12px rgba(0,0,0,.5)}
-
-.cs h1 em{font-style:normal;background:linear-gradient(115deg,var(--tg) 10%,color-mix(in srgb,var(--tg) 78%,#000) 78%);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:color-mix(in srgb,var(--tg) 78%,#000)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cs h1 em{background-image:linear-gradient(115deg,color-mix(in srgb,var(--tg) 25%,#fff) 10%,color-mix(in srgb,var(--tg) 70%,#fff) 78%)}}
-:root[data-theme="dark"] .cs h1 em{background-image:linear-gradient(115deg,color-mix(in srgb,var(--tg) 25%,#fff) 10%,color-mix(in srgb,var(--tg) 70%,#fff) 78%)}
 </style><!--clarus-fx-end-->
 </head><body>
 
 <div class="cs">
-<!--clarus-nav--><link rel="stylesheet" href="/navbar.css"><link rel="stylesheet" href="/harmony.css?v=09ca90cd"><link rel="stylesheet" href="/geist.css"><style>/* live cxg topnav, its own colours (scoped so the page keeps its own) */.flag{--flagbg:rgba(247,244,253,.92);--flagink:#746f89;--ctl:rgba(88,54,168,.07);--ctlbd:rgba(88,54,168,.24);--ctlon:rgba(88,54,168,.13);--line:rgba(70,45,140,.16);--ink:#211e30;--mut:#746f89;--accent:#6f45e0;--paper:#fffdf8;--bg:#f5f3fa;--soft:#a19abf}:root[data-theme="dark"] .flag{--flagbg:rgba(18,14,30,.88);--flagink:#c9c3de;--ctl:rgba(255,255,255,.05);--ctlbd:rgba(192,171,245,.22);--ctlon:rgba(255,255,255,.13);--line:rgba(192,171,245,.15);--ink:#f5f3fb;--mut:#918aab;--accent:#c0abf5;--paper:#211f18;--bg:#12101a;--soft:#847d9c}</style><style>.cs-top{margin-top:clamp(38px,5.2vw,75px)}</style><style id="navx">/* the bar = the home bar (navx.py) */
-@media (min-width:761px){
-html body .cs>.flag{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;max-width:none!important;
-  margin:0!important;padding:9px 20px!important;height:44px!important;box-sizing:border-box;display:grid!important;grid-template-columns:1fr auto 1fr!important;
-  align-items:center;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;z-index:40;
-  --flagbg:transparent;--flagink:#878c93;--mut:#878c93;--ink:#1a1c1f;--line:#e5e7ea;--ctl:transparent;--ctlbd:#e5e7ea;--ctlon:#e5e7ea;--accent:#5c626a}
-:root[data-theme="dark"] body .cs>.flag{--flagink:#7c8188;--mut:#7c8188;--ink:#eef0f2;--line:#2a2d33;--ctlbd:#2a2d33;--ctlon:#2a2d33;--accent:#8f96a3}
-html body .cs>.flag::after{display:none!important}
-html body .cs>.flag::before{content:"";display:block!important;position:absolute;inset:0;width:auto!important;height:auto!important;z-index:-1;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:none!important;pointer-events:none;-webkit-mask:none;mask:none;clip-path:none}
-html body .cs>.flag .navhome::after{background:var(--line)!important}
-html body .cs>.flag .lft{grid-column:1;justify-self:start;display:flex;align-items:center}
-html body .cs>.flag .tops{grid-column:3!important;justify-self:end}
-html body .cs>main{padding-top:44px}}
-@media (min-width:761px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) body .cs>.flag{--flagink:#7c8188;--mut:#7c8188;--ink:#eef0f2;--line:#2a2d33;--ctlbd:#2a2d33;--ctlon:#2a2d33;--accent:#8f96a3}}
-</style><div class="flag"><div class="lft"><a class="navhome" href="/">CLARUS</a><span class="thsw pjsw" role="group" aria-label="Project"><a href="/confirmo/">Confirmo</a><a href="/orbispay/">OrbisPay</a><a href="/trust-wallet/">Trust Wallet</a><a class="on" href="/state-farm/" aria-current="page">State Farm</a></span></div><details class="pjx"><summary>State Farm <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></summary></details><nav class="pjd" aria-label="Projects"><a href="/confirmo/">Confirmo</a><a href="/orbispay/">OrbisPay</a><a href="/trust-wallet/">Trust Wallet</a><a class="on" href="/state-farm/">State Farm</a></nav><details class="bgr"><summary aria-label="Menu"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg><span class="bn">State Farm</span></summary></details><nav class="tops"><a href="https://www.linkedin.com/company/clarusac" target="_blank" rel="noopener"><span class="hlf">Linked</span>In</a><a href="mailto:hello@clarusac.com">Contact</a><span class="thsw" id="thsw" role="group" aria-label="Theme"></span></nav></div><!--clarus-nav-end-->
+<!--clarus-nav--><div class="flag"><div class="lft"><a class="navhome" href="/">CLARUS</a><span class="thsw pjsw" role="group" aria-label="Project"><a href="/confirmo/">Confirmo</a><a href="/orbispay/">OrbisPay</a><a href="/trust-wallet/">Trust Wallet</a><a class="on" href="/state-farm/" aria-current="page">State Farm</a></span></div><details class="pjx"><summary>State Farm <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></summary></details><nav class="pjd" aria-label="Projects"><a href="/confirmo/">Confirmo</a><a href="/orbispay/">OrbisPay</a><a href="/trust-wallet/">Trust Wallet</a><a class="on" href="/state-farm/">State Farm</a></nav><details class="bgr"><summary aria-label="Menu"><svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg><span class="bn">State Farm</span></summary></details><nav class="tops"><a href="https://www.linkedin.com/company/clarusac" target="_blank" rel="noopener"><span class="hlf">Linked</span>In</a><a href="mailto:hello@clarusac.com">Contact</a><span class="thsw" id="thsw" role="group" aria-label="Theme"></span></nav></div><!--clarus-nav-end-->
 <main>
 <header class="cs-top">
   <h1>One screenshot in.<br>The <em>whole app out.</em></h1>
@@ -5175,7 +5077,7 @@ function fbm(x,y){return n2(x,y)*.57+n2(x*2.03+5.2,y*2.03+1.3)*.29+n2(x*4.01+9.7
 var A,B,AT,cols=0,rows=0,im,t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true,last=0;
 function colours(){var de=document.documentElement,dark=de.dataset.theme==='dark'||(de.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
   A=rgb('color-mix(in srgb,'+AC+' '+(dark?V.edge*.45:V.edge)+'%,var(--panel))');
-  B=rgb(dark?'color-mix(in srgb,#fff '+(V.lift/8)+'%,var(--panel))':'color-mix(in srgb,color-mix(in srgb,'+AC2+' 12%,#fff) '+V.lift+'%,var(--panel))');AT=A.map(function(a,z){return Math.round(a+(B[z]-a)*V.txl/100)})}
+  B=rgb(dark?'color-mix(in srgb,#fff '+((parseFloat(getComputedStyle(de).getPropertyValue('--pxlift'))||V.lift)/8)+'%,var(--panel))':'color-mix(in srgb,color-mix(in srgb,'+AC2+' 12%,#fff) '+V.lift+'%,var(--panel))');AT=A.map(function(a,z){return Math.round(a+(B[z]-a)*V.txl/100)})}
 function size(){S.forEach(function(s){var r=s.el.getBoundingClientRect();s.cols=Math.ceil(r.width/V.cell);s.rows=Math.ceil(r.height/V.cell);s.ox=Math.round((r.left+scrollX)/V.cell);s.oy=Math.round((r.top+scrollY)/V.cell);if(!s.cols||!s.rows){s.im=null;return}s.cv.width=s.cols;s.cv.height=s.rows;s.im=s.x.createImageData(s.cols,s.rows)})}
 /* tide (his ask 12-07): now and then the river runs a little faster or a little slower, then settles back. When it comes
    (every 5 to 14s), which way and by how much (10 to 35%), and how long it lasts (3 to 8s) are all random; it swells and
@@ -5227,7 +5129,7 @@ var ro=new ResizeObserver(function(){size();frame(performance.now(),true)});S.fo
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redo);
 new MutationObserver(redo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){S.forEach(function(s){if(s.el===e.target)s.seen=e.isIntersecting})})});S.forEach(function(s){io.observe(s.el)});
-window.__px={V:V,redo:redo};   /* tuning hook: a lab page sets V.* and calls redo() (Mara colour tune, 12-08) */
+window.__px={V:V,redo:redo};   /* a page can set its own dark liquid light with the CSS variable --pxlift (Trust Wallet, his call 12-08) */   /* tuning hook: a lab page sets V.* and calls redo() (Mara colour tune, 12-08) */
 redo();if(!still)requestAnimationFrame(loop)})();
 
 </script>
